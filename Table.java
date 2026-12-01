@@ -1,4 +1,11 @@
 // Class that defines table objects
+/**
+ * The Table class creates an object that is representative of a table at the conference.
+ * It stores its assigned number, total seats, total seats available, which attendees are sitting there, total number of people at the table
+ * 
+ * @author Jonathan Elftman
+ * @since 12/1/2026
+ */
 public class Table {
     private int tableNum; // Number assigned to table
     private int totalSeats; // number of seats
