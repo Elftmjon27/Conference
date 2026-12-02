@@ -2,6 +2,10 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+/**
+ * Central program that creates a table arrangement for conference; additionally, allows user to add additionally people before generating table arrangement.
+ * 
+ */
 public class Planner {
     private int totalTables; // number of tables
     private Table[] tableList; // references to all tables
@@ -19,11 +23,19 @@ public class Planner {
 
     private String[] order; // Ordered by company with most employees attending to least, records indexes of employees, used in algorithm
 
-    public Planner(int tableAmount, int SeatsPerTableAmount, int limit)  {
+    /**
+     * Creates table objects using {@link Table.java} and records all registered guests
+     * 
+     * @param tableAmount Number of tables at the conference
+     * @param seatsPerTableAmount Number of seats at each table at the conference
+     * @param limit Limit of how many people from the same company allowed at each table
+     * @throws NegativeArraySizeException if {@code tableAmount < 0 || seatsPerTableAmount < 0}
+     */
+    public Planner(int tableAmount, int seatsPerTableAmount, int limit)  {
         totalTables = tableAmount;
-        totalSeatsPerTable = SeatsPerTableAmount;
+        totalSeatsPerTable = seatsPerTableAmount;
         companyLimit = limit;
-        totalSeats = tableAmount * SeatsPerTableAmount;
+        totalSeats = tableAmount * seatsPerTableAmount;
         allPeople = new Attendee[totalSeats]; // one person to one seat
         allCompanies = new String[totalSeats]; // if every company sends one person, then # of companies = # of seats
         tableList= new Table[totalTables]; // total number of table need that amount of tables
@@ -62,6 +74,16 @@ public class Planner {
 
     // fills out allPeople array with all attendees in names.csv
     // returns 0 if can't find file, 1 if too many people, and 2 if successfully created list
+    /**
+     * Records all registered attendees in names.csv
+     * 
+     * @return integer corresponding to following results:
+     * <ul>
+     * <li> {@code 0} if program can't find names.csv file
+     * <li> {@code 1} if there are not enough seats for everyone that has registered
+     * <li> {@code 2} if everything is successful
+     * <ul>
+     */
     private int createPeopleList() {
         File list = new File("names.csv");
         try {
@@ -87,6 +109,11 @@ public class Planner {
 
     // fills out allCompanies array with all companies with people attending, companies in companies.csv
     // returns true if found companies.csv and successfully created list, false if couldn't find it
+    /**
+     * Records all companies that have registered employees attending in companies.csv. Companies that have {@code 0} employees attending shouldn't be included.
+     * 
+     * @return {@code true} if program found companies.csv file, and {@code false} if it couldn't find the file
+     */
     private boolean createCompaniesList() {
         File list = new File("companies.csv");
         try {
