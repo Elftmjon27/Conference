@@ -2,7 +2,7 @@
  * The Table class creates an object that is representative of a table at the conference.
  * It stores its assigned number, total seats, total seats available, which attendees are sitting there, total number of people at the table
  * 
- * @author Jonathan Elftman
+ * @author Jonathan
  * @since 11/24/2026
  */
 public class Table {
