@@ -2,7 +2,7 @@
  * The Attendee class creates an object that is meant to be representative of an attendee to the conference.
  * It is intended to take a line from the names.csv file directly (Format: "Rank,Last_Name,First_Name,CompanyNumber")
  * 
- * @author Jonathan Elftman
+ * @author Jonathan
  * @since 11/24/2026
  */
 public class Attendee {
