@@ -5,6 +5,8 @@ import java.util.Scanner;
 /**
  * Central program that creates a table arrangement for conference; additionally, allows user to add additionally people before generating table arrangement.
  * 
+ * @author Jonathan
+ * @since 11/24/2026
  */
 public class Planner {
     private int totalTables; // number of tables
@@ -24,7 +26,7 @@ public class Planner {
     private String[] order; // Ordered by company with most employees attending to least, records indexes of employees, used in algorithm
 
     /**
-     * Creates table objects using {@link Table.java} and records all registered guests
+     * Creates table objects using {@link Table} and records all registered guests
      * 
      * @param tableAmount Number of tables at the conference
      * @param seatsPerTableAmount Number of seats at each table at the conference
@@ -77,7 +79,7 @@ public class Planner {
     /**
      * Records all registered attendees in names.csv
      * 
-     * @return integer corresponding to following results:
+     * @return integer corresponding to one of the following results:
      * <ul>
      * <li> {@code 0} if program can't find names.csv file
      * <li> {@code 1} if there are not enough seats for everyone that has registered
@@ -132,6 +134,12 @@ public class Planner {
     }
 
     // method that gets what user want to do in the beginning (before making table arrangement)
+    /**
+     * Recursive method used to see what the user wants to do and guides them to correct method before generating table arrangement.
+     * Here, users can either add someone to the guest list or try to generate the table arrangement
+     * 
+     * @param sc Scanner object used as parameter for {@link getUserInput1(Scanner)}
+     */
     private void navigation1(Scanner sc) {
         /*
         for (int i = 0; i < totalCompanies; i++) {
@@ -151,6 +159,13 @@ public class Planner {
     }
 
     // returns the user input with boolean (true if want to add name and false if want to see table arrangement), used in navigation1()
+    /**
+     * Gets what the user wants to do in the beginning stages, so user can either add person or generate table arrangement. If the user enters text that doesn't include "table,"
+     * "arrangement," or "add," then the method will loop back to itself.
+     * 
+     * @param sc Scanner object used to see what the user entered
+     * @return {@code true} if the user wants to generate the table arrangement, and {@code false} if user wants to add a person
+     */
     private boolean getUserInput1(Scanner sc) {
         System.out.println("\nDo you want to see the table arrangement or add an attendee?");
         String input = sc.nextLine().toLowerCase();
@@ -165,6 +180,11 @@ public class Planner {
     }
 
     // method that gets what user want to do after making the table arrangement
+    /**
+     * Recursive method used to see what the user wants to do and guides them to the correct method after generating the table arrangement, given that a valid table arrangement is possible.
+     * 
+     * @param sc Scanner object used as parameter for {@link getUserInput2(Scanner)}
+     */
     private void navigation2(Scanner sc) {
         int n = getUserInput2(sc);
 
@@ -205,6 +225,19 @@ public class Planner {
         navigation2(sc);
     }
 
+    /**
+     * Gets what the user wants to do in the late stages. The user can do the following: Print the table arrangement, see all guests at an individual table, find where a guest is sitting, or find where employees from a specific company are sitting.
+     * If the user enters text that doesn't including "print," "see," "guests," "individual table," "find," "guest," "generate," or "company," then the method will loop back to itself.
+     * 
+     * @param sc Scanner object used to see what the user entered
+     * @return integer corresponding to one of the following results:
+     * <ul>
+     * <li> {@code 0} if user wants the table arrangement printed
+     * <li> {@code 1} if user wants to see all guests at an individual table
+     * <li> {@code 2} if user wants to find where someone is sitting
+     * <li> {@code 3} if user wants to see where employees from the same company are sitting
+     * <ul>
+     */
     private int getUserInput2(Scanner sc) {
         System.out.println("\nDo you want to print the table arrangement, see all guests at an indiviudal table, find where a guest is sitting, or generate where people from a company are sitting");
         String input = sc.nextLine().toLowerCase();
@@ -222,6 +255,12 @@ public class Planner {
     }
 
     // returns the int user enters for table number, used in navigation2()
+    /**
+     * Gets integer between 1 and the total amount of tables inclusively from the user. Loops inside the method until user gives valid answer.
+     * 
+     * @param sc Scanner object to get user input
+     * @return valid integer from user
+     */
     private int getUserInt(Scanner sc) {
         String input;
         int n;
@@ -238,9 +277,16 @@ public class Planner {
     }
 
     // Asks user for information about person and then adds them to list
+    /**
+     * Prompts user for information for someone they want to add to guest list. 
+     * If no seats available, returns {@code null} and prints out "All seats full, unable to register anyone else."
+     * If user enters someone who has already registered, returns {@code null} and prints out that the person is already on the guest list
+     * 
+     * @param sc Scanner object used to get user inputs about guest infomation
+     */
     private void addPerson(Scanner sc) {
         if (totalPeople == totalSeats) {
-            System.out.println("All seats full, unable to register another else");
+            System.out.println("All seats full, unable to register anyone else");
             return;
         }
 
@@ -262,6 +308,14 @@ public class Planner {
     }
 
     // returns whether user has confirmed that want to add person with name name and from company company
+    /**
+     * Prompts user to confirm that they want to add person to guest list. Accepts only "y" or "n," loops until user enters either one
+     * 
+     * @param sc Scanner object used to get user input
+     * @param name Name of individual user wants to add
+     * @param company Company that user-entered individual wants to add works for
+     * @return {@code true} if user enters "y" and {@code false} if user enters "n"
+     */
     private boolean confirmAddPerson(Scanner sc, String name, String company) {
         String input;
         while (true) {
@@ -279,6 +333,14 @@ public class Planner {
     }
 
     // returns whether someone is already attending, adds them to attending list if not already attending
+    /**
+     * Checks whether user-entered guest is already registered. If not already registered, adds new person to records, along with company if first employee from company not on companies.csv.
+     * 
+     * @param firstName First name of the individual the user wants to add
+     * @param lastName Last name of the individual the user wants to add
+     * @param company Name of company associated with individual the user wants to add
+     * @return {@code false} if individual is already registered, and {@code true} if individual is new
+     */
     private boolean newPersonCheck(String firstName, String lastName, String company) {
         for (int i = 0; i < totalPeople; i++) { // checks if person is already in the system
             if (allPeople[i].getFullName().equals(firstName + " " + lastName) && allCompanies[allPeople[i].getCompanyNum() - 1].equals(company)) {
@@ -313,6 +375,11 @@ public class Planner {
     }
 
     // returns whether a proper table arrangment can be created, if one can exist, then it make it
+    /**
+     * method that does final checks that table arrangement generator is possible and calls table generating algorithm.
+     * 
+     * @return {@code false} if proper table arrangement is impossible, and returns {@code true} if possible table arrangement is possible.
+     */
     private boolean generateTableArrangement() {
         // Checking that every company isn't sending to many people such that it would prevent the limit of x people from same company per table
         int maxCompanyAttendees = companyLimit * totalTables;
@@ -335,7 +402,16 @@ public class Planner {
     If table full, it ignores it and does the same approach to the next table
     Returns true if algorithm successful, and false if it fails
     */
-   /* Unused, so commented
+   /**
+    * Algorithm that creates table arrangement by going through the list of attendees and assigning them to the table with the lowest number 
+    * or the next available spot that satisfies the limit of x number of people from the same company at a table. It is called greedyAlgorithm b/c algorithm is being greedy
+    * and assigning people to single table repeatedly, ignoring future consequences and limitations.
+    * 
+    * @deprecated Greedy Algorithm works in some innstances and others not. By assigning attendees to lowest table number,
+    *  if a group of employees from the same company registered late, then not enough tables will be available for them.
+    * Greedy Algorithm replaced by {@link spreadAlgorithm()}.
+    * @return {@code true} if able to generate table arrangement, {@code false} if unsuccessful
+    */
     private boolean greedyAlgorithm() {
         System.out.println("Greedy Algorithm -----------------------");
         int firstFreeTableIndex = 0; // index of the first table that has available seats
@@ -385,12 +461,17 @@ public class Planner {
         }
         return true;
     }
-    */
 
     /* Algorithm for creating table arrangement
     Assigns seats at table one by one (ex: at some instance, every table will have one person)
     If assigning a seat will break the limit of the amount of the same people at the company, put that person at the next available table
     Returns true if algorithm successful, and false if it fails 
+    */
+   /**
+    * Algorithm that creates table arrangement by spreading employees from the same company across all tables, ensuring the maximum amount of people satisfying the limit of
+    * people from the same company.
+    * 
+    * @return (@code true) if able to generate table arrangement, {@code false} if unsuccessful
     */
     private boolean spreadAlgorithm() {
         //System.out.println("\n\nSpread Algorithm -----------------------------------\n\n");
